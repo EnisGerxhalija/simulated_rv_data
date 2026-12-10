@@ -2,11 +2,13 @@
 
 Code and notes from my PhD at the Cavendish Laboratory, University of Cambridge. The work looks at detecting Earth-like planets with precise radial velocities (RVs), and at stellar activity, the main obstacle to doing so. It connects to the [Terra Hunting Experiment](https://www.terrahunting.org/index.html).
 
+Radial velocities from planets in our solar system are simulated, and then HARPS-N solar RVs are 'injected' to see what planetary signals survive. The photon-noise limit which is the fundamental noise limit that sets the measurement noise floor is then calculated for the [HARPS3 telescope](https://www.terrahunting.org/harps3.html) looking at a G6V star which is our standard star for our simulations. 
+
 ## Projects
 
 ### `simulating_rvs`
 
-Simulates the Sun's reflex RV due to the Solar System planets, then adds real solar activity from HARPS-N. Also estimates the fundamental photon-noise limit on RV precision for HARPS3.
+Simulates the Sun's reflex RV due to the Solar System planets, then adds real solar activity from HARPS-N. Also estimates the fundamental photon-noise limit on RV precision for HARPS3. Future work will look at bayesian analysis for extracting planetary signals along with gaussian processes. 
 
 | Notebook | What it does |
 | --- | --- |
@@ -15,7 +17,8 @@ Simulates the Sun's reflex RV due to the Solar System planets, then adds real so
 | [`photon_noise_limit.ipynb`](notebooks/photon_noise_limit.ipynb) | Computes the photon-noise RV limit for HARPS3 following Bouchy et al. (2001). Takes a PHOENIX G6V spectrum, normalises it to V = 7.5 and convolves it to R = 115,000. Computes the quality factor Q for the full range, per 100 Å slice, and as a function of spectrograph resolution. Then plots RV precision against exposure time and against V magnitude, compared with the 10 cm/s Terra Hunting goal. |
 | [`bayesian_rvs.ipynb`](notebooks/bayesian_rvs.ipynb) | |
 
-Run `intro_to_rvs` first, since `rv_with_stellar_activity` loads its output. `photon_noise_limit` runs on its own.
+`intro_to_rvs` -> `rv_with_stellar_activity` as latter loads its output.
+`photon_noise_limit` runs on its own.
 
 #### Data
 
@@ -49,4 +52,5 @@ Requirements: numpy, scipy, pandas, matplotlib, PyAstronomy, astropy, six, synph
 
 ## Contact
 
-Enis Gerxhalija, eg757@cam.ac.uk
+Enis Gerxhalija, eg757@cam.ac.uk 
+Cavendish Laboratory, University of Cambridge

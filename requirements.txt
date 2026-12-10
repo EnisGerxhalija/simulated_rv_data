@@ -2,3 +2,7 @@ numpy>=2.0
 scipy>=1.18
 pandas>=3.1
 matplotlib>=3.11
+PyAstronomy>=0.25
+astropy>=6.0
+six
+synphot>=1.4
